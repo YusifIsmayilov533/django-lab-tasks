@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Tələbə Profili (DetailView)</h2>
+<table>
+    <tr><th>Ad və Soyad</th><td>{{ student.full_name }}</td></tr>
+    <tr><th>Tələbə bileti №</th><td>{{ student.student_id }}</td></tr>
+    <tr><th>Fakültə</th><td>{{ student.faculty.name }} ({{ student.faculty.code }})</td></tr>
+    <tr><th>Fakültə dekanı</th><td>{{ student.faculty.dean_name }}</td></tr>
+    <tr><th>Orta bal (GPA)</th><td>{{ student.gpa }}</td></tr>
+    <tr><th>Status</th><td>{% if student.is_active %}Aktiv{% else %}Passiv{% endif %}</td></tr>
+    <tr>
+        <th>Seçilmiş fənlər</th>
+        <td>
+            <ul>
+                {% for c in student.courses.all %}
+                    <li>{{ c.code }} — {{ c.title }} ({{ c.credits }} kredit)</li>
+                {% empty %}
+                    <li>Fənn seçilməyib</li>
+                {% endfor %}
+            </ul>
+        </td>
+    </tr>
+</table>
+<p style="margin-top: 16px;">
+    <a href="{% url 'student_list' %}">&larr; Siyahıya qayıt</a>
+    {% if user.is_authenticated %}
+        | <a href="{% url 'edit_student' student.id %}">Redaktə et</a>
+        | <a class="btn-danger" href="{% url 'delete_student' student.id %}">Sil</a>
+    {% endif %}
+</p>
+{% endblock %}
