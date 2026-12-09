@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Yeni İstifadəçi Qeydiyyatı</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Qeydiyyatdan Keç</button>
+</form>
+<p>Artıq hesabınız var? <a href="{% url 'login' %}">Buradan daxil olun</a>.</p>
+{% endblock %}
