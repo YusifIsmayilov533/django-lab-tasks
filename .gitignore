@@ -16,4 +16,5 @@ db.sqlite3
 # IDE və Əməliyyat sistemi faylları
 .vscode/
 .idea/
-.DS_Storestaticfiles/
+.DS_Store
+staticfiles/
