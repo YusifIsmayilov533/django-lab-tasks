@@ -1,0 +1,19 @@
+# Virtual mühit
+venv/
+.venv/
+env/
+
+# Python keş faylları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django verilənlər bazası və məxfi dəyişənlər
+db.sqlite3
+*.sqlite3
+.env
+
+# IDE və Əməliyyat sistemi faylları
+.vscode/
+.idea/
+.DS_Store
