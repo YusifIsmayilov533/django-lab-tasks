@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Tələbəni Silmək Təsdiqi (DeleteView)</h2>
+<p><b>{{ student.full_name }}</b> ({{ student.student_id }}) adlı tələbəni sistemdən silmək istədiyinizə əminsiniz?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="background: #dc2626;">Bəli, Sil</button>
+    <a href="{% url 'student_list' %}" style="margin-left: 12px;">Xeyr, Geri qayıt</a>
+</form>
+{% endblock %}

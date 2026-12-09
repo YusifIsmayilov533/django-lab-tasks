@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Tələbə Müraciət Forması (Standard Form)</h2>
+
+{% if submitted_data %}
+<div style="background: #dcfce7; border: 1px solid #16a34a; padding: 12px; border-radius: 6px; margin-bottom: 16px;">
+    <strong>Müraciətiniz qəbul edildi!</strong><br>
+    Göndərən: {{ submitted_data.full_name }} ({{ submitted_data.email }})<br>
+    Mətn: {{ submitted_data.message }}
+</div>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Müraciəti Göndər</button>
+</form>
+{% endblock %}

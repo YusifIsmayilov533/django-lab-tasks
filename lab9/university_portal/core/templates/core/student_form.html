@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>{{ page_title }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{{ button_text }}</button>
+    <a href="{% url 'student_list' %}" style="margin-left: 12px;">Ləğv et</a>
+</form>
+{% endblock %}
