@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Universitet Portalı — Lab 6</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 860px; margin: 30px auto; line-height: 1.6; }
+        nav { background: #1e293b; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: #ffffff; text-decoration: none; margin-right: 16px; font-weight: bold; }
+        .user-badge { color: #38bdf8; margin-right: 14px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+        th { background: #f1f5f9; }
+        .errorlist { color: #dc2626; font-weight: bold; list-style: none; padding-left: 0; }
+        button { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; }
+        .btn-danger { color: #dc2626; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div>
+            <a href="{% url 'student_list' %}">Tələbələr Siyahısı</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'add_student' %}">+ Yeni Tələbə</a>
+            {% endif %}
+            <a href="{% url 'feedback' %}">Müraciət Forması</a>
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+                <span class="user-badge">Hesab: {{ user.username }}</span>
+                <a href="{% url 'logout' %}">Çıxış</a>
+            {% else %}
+                <a href="{% url 'login' %}">Giriş</a>
+                <a href="{% url 'register' %}">Qeydiyyat</a>
+            {% endif %}
+        </div>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

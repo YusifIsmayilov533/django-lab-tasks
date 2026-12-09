@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Qeydiyyatdan Keçmiş Tələbələr</h2>
+{% if not user.is_authenticated %}
+<p style="background: #fef9c3; padding: 10px; border-radius: 4px;">
+    Yeni tələbə əlavə etmək və ya silmək üçün <a href="{% url 'login' %}"><b>daxil olun</b></a> və ya <a href="{% url 'register' %}"><b>qeydiyyatdan keçin</b></a>.
+</p>
+{% endif %}
+
+{% if students %}
+<table>
+    <tr>
+        <th>Bilet №</th>
+        <th>Ad və Soyad</th>
+        <th>Fakültə</th>
+        <th>GPA</th>
+        <th>Fənlər</th>
+        {% if user.is_authenticated %}<th>Əməliyyat</th>{% endif %}
+    </tr>
+    {% for st in students %}
+    <tr>
+        <td>{{ st.student_id }}</td>
+        <td>{{ st.full_name }}</td>
+        <td>{{ st.faculty.name }}</td>
+        <td>{{ st.gpa }}</td>
+        <td>
+            {% for c in st.courses.all %}{{ c.code }}{% if not forloop.last %}, {% endif %}{% empty %}Seçilməyib{% endfor %}
+        </td>
+        {% if user.is_authenticated %}
+        <td><a class="btn-danger" href="{% url 'delete_student' st.id %}">Sil</a></td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Hələ tələbə əlavə edilməyib.</p>
+{% endif %}
+{% endblock %}
