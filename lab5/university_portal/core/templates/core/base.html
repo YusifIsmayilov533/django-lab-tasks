@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Universitet Portalı — Lab 5</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 820px; margin: 30px auto; line-height: 1.6; }
+        nav { background: #1e293b; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; }
+        nav a { color: #ffffff; text-decoration: none; margin-right: 18px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+        th { background: #f1f5f9; }
+        .errorlist { color: #dc2626; font-weight: bold; list-style: none; padding-left: 0; }
+        button { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'student_list' %}">Tələbələr Siyahısı</a>
+        <a href="{% url 'add_student' %}">+ Yeni Tələbə (ModelForm)</a>
+        <a href="{% url 'feedback' %}">Müraciət Forması (Form)</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

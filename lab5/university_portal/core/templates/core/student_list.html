@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Qeydiyyatdan Keçmiş Tələbələr</h2>
+{% if students %}
+<table>
+    <tr>
+        <th>Bilet №</th>
+        <th>Ad və Soyad</th>
+        <th>Fakültə</th>
+        <th>GPA</th>
+        <th>Fənlər</th>
+    </tr>
+    {% for st in students %}
+    <tr>
+        <td>{{ st.student_id }}</td>
+        <td>{{ st.full_name }}</td>
+        <td>{{ st.faculty.name }}</td>
+        <td>{{ st.gpa }}</td>
+        <td>
+            {% for c in st.courses.all %}{{ c.code }}{% if not forloop.last %}, {% endif %}{% empty %}Seçilməyib{% endfor %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Hələ tələbə əlavə edilməyib. Yuxarıdakı <b>+ Yeni Tələbə</b> bölməsindən əlavə edin.</p>
+{% endif %}
+{% endblock %}
